@@ -2,25 +2,115 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1f2937;
+  --tennis-green: #8ac219;
+  --tennis-green-hover: #76a813;
+  --court-line: #e5e7eb;
+  --ai-card: #e6f9ec;
+  --user-card: #f3f4f6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-tennis-green: var(--tennis-green);
+  --color-tennis-green-hover: var(--tennis-green-hover);
+  --color-court-line: var(--court-line);
+  --font-sans: var(--font-sans-stack);
+  --font-heading: var(--font-heading-stack);
+  --font-mono: var(--font-mono-stack);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --font-heading-stack: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans-stack: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono-stack: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: var(--font-sans-stack);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading-stack);
+}
+
+/* Markdown styling for AI coach responses */
+.coach-markdown p {
+  margin-bottom: 0.6rem;
+  line-height: 1.6;
+}
+
+.coach-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.coach-markdown ul,
+.coach-markdown ol {
+  margin: 0.5rem 0 0.7rem 1.25rem;
+}
+
+.coach-markdown ul {
+  list-style-type: disc;
+}
+
+.coach-markdown ol {
+  list-style-type: decimal;
+}
+
+.coach-markdown li {
+  margin-bottom: 0.25rem;
+  line-height: 1.55;
+}
+
+.coach-markdown h1,
+.coach-markdown h2,
+.coach-markdown h3 {
+  font-weight: 600;
+  color: #1f2937;
+  margin-top: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.coach-markdown h3 {
+  font-size: 0.95rem;
+}
+
+.coach-markdown strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.coach-markdown code {
+  font-family: var(--font-mono-stack);
+  font-size: 0.85em;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+}
+
+.coach-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7rem 0;
+  font-size: 0.875rem;
+}
+
+.coach-markdown th,
+.coach-markdown td {
+  border: 1px solid #d1d5db;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.coach-markdown th {
+  background: rgba(0, 0, 0, 0.04);
+  font-weight: 600;
 }
